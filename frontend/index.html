@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telugu NLP Analyzer</title>
+    <!-- Use Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Ramabhadra&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Telugu Multi-Task NLP Analyzer</h1>
+            <p>Dialect • NER • Toxicity • Topic</p>
+        </header>
+
+        <main>
+            <div class="input-section glass-panel">
+                <textarea id="telugu-input" placeholder="తెలుగు వాక్యాన్ని ఇక్కడ టైప్ చేయండి... (Enter Telugu text here...)"></textarea>
+                <button id="analyze-btn">
+                    <span class="btn-text">Analyze Text</span>
+                    <div class="spinner hidden"></div>
+                </button>
+            </div>
+
+            <div id="results-section" class="results-section hidden">
+                <div class="card glass-panel highlight-dialect" id="card-dialect">
+                    <h3>Dialect</h3>
+                    <p id="res-dialect" class="res-value">--</p>
+                </div>
+                
+                <div class="card glass-panel highlight-topic" id="card-topic">
+                    <h3>Topic</h3>
+                    <p id="res-topic" class="res-value">--</p>
+                </div>
+                
+                <div class="card glass-panel" id="card-toxicity">
+                    <h3>Safe Content</h3>
+                    <p id="res-toxicity" class="res-value">--</p>
+                </div>
+                
+                <div class="card glass-panel highlight-ner" id="card-ner">
+                    <h3>Named Entities</h3>
+                    <ul id="res-ner" class="ner-list"></ul>
+                </div>
+            </div>
+            
+            <!-- Examples -->
+            <div class="examples-section glass-panel">
+                <h3>Try Examples:</h3>
+                <div class="chips">
+                    <span class="chip" onclick="setInput('మేము మార్కెట్ కి పోతున్నం, సాయంత్రం వస్తం. ముఖ్యమంత్రి ఇవాళ అసెంబ్లీలో ప్రసంగించారు.')">Telangana / Politics</span>
+                    <span class="chip" onclick="setInput('హైదరాబాద్ లో విరాట్ కోహ్లీ అద్భుతంగా ఆడాడు.')">Sports / NER</span>
+                    <span class="chip" onclick="setInput('నీకు బుద్ధి లేదురా వెధవ, చెత్త కామెంట్స్ చేస్తున్నావు.')">Offensive</span>
+                    <span class="chip" onclick="setInput('మేము మార్కెట్ కి పోవుతాండ్లము, సాయంత్రం వస్తాము.')">Rayalaseema</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

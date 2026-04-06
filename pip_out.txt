@@ -1,0 +1,11 @@
+Collecting fastapi
+  Using cached fastapi-0.135.3-py3-none-any.whl.metadata (28 kB)
+Collecting uvicorn
+  Using cached uvicorn-0.43.0-py3-none-any.whl.metadata (6.7 kB)
+Collecting transformers
+  Using cached transformers-5.5.0-py3-none-any.whl.metadata (32 kB)
+ERROR: Could not find a version that satisfies the requirement torch (from versions: none)
+
+[notice] A new release of pip is available: 25.3 -> 26.0.1
+[notice] To update, run: pip install --upgrade pip
+ERROR: No matching distribution found for torch
