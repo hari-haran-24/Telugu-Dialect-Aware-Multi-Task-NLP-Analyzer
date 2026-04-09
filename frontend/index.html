@@ -24,10 +24,28 @@
         <main>
             <div class="input-section glass-panel">
                 <textarea id="telugu-input" placeholder="తెలుగు వాక్యాన్ని ఇక్కడ టైప్ చేయండి... (Enter Telugu text here...)"></textarea>
-                <button id="analyze-btn">
-                    <span class="btn-text">Analyze Text</span>
-                    <div class="spinner hidden"></div>
-                </button>
+                
+                <div class="action-footer">
+                    <div class="audio-controls">
+                        <button type="button" id="mic-btn" class="secondary-btn" title="Speak in Telugu">
+                            <span class="btn-text">🎙️ Dictate</span>
+                        </button>
+                        <label for="audio-upload" class="secondary-btn" id="upload-label">
+                            <span class="btn-text">📁 Upload Audio (.wav)</span>
+                            <div class="spinner hidden" id="upload-spinner"></div>
+                        </label>
+                        <input type="file" id="audio-upload" accept=".wav,.flac,.aiff" class="hidden" />
+                    </div>
+                    
+                    <button type="button" id="go-translate-btn" class="secondary-btn" title="Open Advanced Translate Module">
+                        <span class="btn-text">⇄ Translate</span>
+                    </button>
+                    
+                    <button id="analyze-btn">
+                        <span class="btn-text">Analyze Text</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                </div>
             </div>
 
             <div id="results-section" class="results-section hidden">

@@ -12,8 +12,6 @@ const elNerList = document.getElementById('res-ner');
 
 function setInput(text) {
     input.value = text;
-    // Optionally trigger analysis automatically
-    // analyzeText();
 }
 
 async function analyzeText() {
@@ -89,3 +87,135 @@ async function analyzeText() {
 }
 
 btn.addEventListener('click', analyzeText);
+
+// --- Speech to Text (Web Speech API) ---
+const micBtn = document.getElementById('mic-btn');
+let recognition;
+let isRecording = false;
+
+if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SpeechRecognition();
+    recognition.lang = 'te-IN'; // Telugu
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = function() {
+        isRecording = true;
+        input.value = ''; // Clear input on new dictation
+        micBtn.classList.add('recording');
+        micBtn.querySelector('.btn-text').textContent = '🛑 Recording...';
+    };
+
+    recognition.onresult = function(event) {
+        let finalTranscript = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+            if (event.results[i].isFinal) {
+                finalTranscript += event.results[i][0].transcript;
+            }
+        }
+        if (finalTranscript) {
+            // Replace instead of append per user request
+            input.value = finalTranscript;
+        }
+    };
+
+    recognition.onerror = function(event) {
+        console.error('Speech recognition error', event.error);
+        stopRecording();
+        alert('Microphone error: ' + event.error);
+    };
+
+    recognition.onend = function() {
+        stopRecording();
+    };
+    
+} else {
+    micBtn.style.display = 'none';
+    console.warn("Speech API not supported in this browser.");
+}
+
+function stopRecording() {
+    isRecording = false;
+    micBtn.classList.remove('recording');
+    micBtn.querySelector('.btn-text').textContent = '🎙️ Dictate';
+}
+
+micBtn.addEventListener('click', () => {
+    if (!recognition) return;
+    
+    if (isRecording) {
+        recognition.stop();
+    } else {
+        recognition.start();
+    }
+});
+
+// --- Audio File Upload for Backend Transcription ---
+const audioUpload = document.getElementById('audio-upload');
+const uploadLabel = document.getElementById('upload-label');
+const uploadSpinner = document.getElementById('upload-spinner');
+
+audioUpload.addEventListener('change', async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const validExtensions = ['.wav', '.aiff', '.flac'];
+    const isValid = validExtensions.some(ext => file.name.toLowerCase().endsWith(ext));
+    
+    if (!isValid) {
+        alert('Please upload a valid .wav, .flac, or .aiff file.');
+        audioUpload.value = ''; // Reset
+        return;
+    }
+
+    // UI Loading state
+    input.value = ''; // Clear input on new file upload
+    uploadLabel.classList.add('recording');
+    uploadLabel.querySelector('.btn-text').textContent = 'Transcribing...';
+    uploadSpinner.classList.remove('hidden');
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    try {
+        const response = await fetch('http://localhost:8000/transcribe', {
+            method: 'POST',
+            body: formData
+        });
+
+        const data = await response.json();
+        
+        if (!response.ok) {
+            throw new Error(data.detail || `Server error: ${response.status}`);
+        }
+
+        if (data.transcription) {
+            input.value = data.transcription; // Automatically replaces previous text
+        } else if (data.error) {
+            alert(data.error);
+        }
+
+    } catch (err) {
+        console.error(err);
+        alert('Failed to transcribe audio. Error: ' + err.message);
+    } finally {
+        // Reset UI
+        uploadLabel.classList.remove('recording');
+        uploadLabel.querySelector('.btn-text').textContent = '📁 Upload Audio (.wav)';
+        uploadSpinner.classList.add('hidden');
+        audioUpload.value = ''; // Reset input to allow re-uploading the same file
+    }
+});
+
+// --- Routing to Translate Page ---
+const goTranslateBtn = document.getElementById('go-translate-btn');
+if (goTranslateBtn) {
+    goTranslateBtn.addEventListener('click', () => {
+        const text = input.value.trim();
+        if (text) {
+            sessionStorage.setItem('teluguData', text);
+        }
+        window.location.href = 'translate.html';
+    });
+}

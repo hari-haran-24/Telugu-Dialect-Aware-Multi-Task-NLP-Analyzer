@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Translate Dialect - Telugu NLP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Ramabhadra&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .translate-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .translate-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .dropdown-container select {
+            padding: 8px 12px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .dropdown-container select:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .glass-textarea {
+            width: 100%;
+            height: 250px;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 20px;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            line-height: 1.6;
+            font-family: inherit;
+            resize: none;
+        }
+
+        .glass-textarea[readonly] {
+            cursor: default;
+        }
+        
+        /* Subtle distinction for source */
+        #source-text {
+            color: var(--text-muted);
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .back-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--glass-border);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .copy-btn {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent-hover);
+        }
+    </style>
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+    
+    <div class="container" style="max-width: 1100px;">
+        <div class="top-bar">
+            <button id="back-btn" class="back-btn">← Back to Home</button>
+            <h1 style="margin-left: auto; margin-right: auto; font-size: 1.8rem; background: linear-gradient(to right, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Telugu Dialect Translator</h1>
+            <div style="width: 130px;"></div> <!-- Empty flex balancer for centering H1 -->
+        </div>
+
+        <main>
+            <div class="glass-panel" style="padding: 30px;">
+                <div class="translate-grid">
+                    <!-- Left Section: Input -->
+                    <div class="input-panel">
+                        <div class="panel-header" style="flex-wrap: wrap;">
+                            <h3 style="color: var(--text-muted); text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Source Text</h3>
+                            <span id="source-dialect-label" style="font-size: 0.85rem; color: #a78bfa; border: 1px solid rgba(167, 139, 250, 0.3); background: rgba(167, 139, 250, 0.1); padding: 4px 10px; border-radius: 12px; margin-left: auto;">Analyzing...</span>
+                        </div>
+                        <textarea id="source-text" class="glass-textarea" placeholder="Provide text from Home Page..." readonly></textarea>
+                    </div>
+
+                    <!-- Right Section: Output -->
+                    <div class="output-panel">
+                        <div class="panel-header">
+                            <div class="dropdown-container">
+                                <span style="font-size: 0.9rem; color: var(--text-muted); margin-right: 8px;">Target Dialect:</span>
+                                <select id="target-dialect">
+                                    <option value="" disabled selected>Select Dialect</option>
+                                    <option value="Telangana">Telangana</option>
+                                    <option value="Coastal Andhra">Coastal Andhra</option>
+                                    <option value="Rayalaseema">Rayalaseema</option>
+                                </select>
+                            </div>
+                            <button id="copy-btn" class="copy-btn hidden">Copy Translation</button>
+                        </div>
+                        
+                        <div style="position: relative;">
+                            <textarea id="translated-text" class="glass-textarea" placeholder="Translation will magically appear here..." readonly style="color: white;"></textarea>
+                            <div id="loading-overlay" class="hidden" style="position: absolute; top:0; left:0; right:0; bottom:0; background: rgba(15,23,42,0.7); display:flex; justify-content:center; align-items:center; border-radius: 12px; z-index: 10;">
+                                <div class="spinner" style="width: 30px; height: 30px; border-width: 4px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="translate.js"></script>
+</body>
+</html>

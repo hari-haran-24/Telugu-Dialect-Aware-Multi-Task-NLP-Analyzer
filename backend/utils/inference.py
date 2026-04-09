@@ -135,3 +135,50 @@ class NLPAnalyzer:
             "dialect": dialect,
             "entities": ner
         }
+
+    def translate_dialect(self, text: str, target_dialect: str) -> str:
+        # Standardized tuple map (Telangana, Coastal Andhra, Rayalaseema)
+        mappings = [
+            ("దవాఖానా", "ఆసుపత్రి", "వైద్యశాల"),
+            ("అంగి", "చొక్కా", "షర్టు"),
+            ("జాగా", "స్థలం", "తావు"),
+            ("బువ్వ", "అన్నం", "కూడు"),
+            ("పైసలు", "డబ్బులు", "రూపాయలు"),
+            ("కిరాయి", "అద్దె", "బాడిగ"),
+            ("బాయి", "నుయ్యి", "బావి"),
+            ("గీడ", "ఇక్కడ", "ఈడ"),
+            ("గాడ", "అక్కడ", "ఆడ"),
+            ("ఏడ", "ఎక్కడ", "యాడ"),
+            ("పోరడు", "అబ్బాయి", "పిల్లోడు"),
+            ("పోరి", "అమ్మాయి", "పిల్ల"),
+            ("మస్తు", "చాలా", "బాగా"),
+            ("వస్తాం", "వస్తాము", "వస్తాండాం"),
+            ("పోదాం", "వెళ్దాము", "పోదామప్ప"),
+            ("సదువు", "చదువు", "విద్య"),
+            ("బిస్తరు", "పరుపు", "చాప"),
+            ("యెన్క", "వెనుక", "వెనక"),
+            ("చెయ్యాలే", "చేయాలి", "చేయాల"),
+            ("వత్తనరు", "వస్తున్నారు", "వస్తాండారు"),
+            ("తిన్నవా", "తిన్నావా", "తిన్నావుండా"),
+        ]
+        
+        target_indices = {
+            "Telangana": 0,
+            "Coastal": 1,
+            "Coastal Andhra": 1,
+            "Rayalaseema": 2
+        }
+        
+        if target_dialect not in target_indices:
+            return text
+            
+        target_idx = target_indices[target_dialect]
+        translated = text
+        
+        for mapping in mappings:
+            for i, word in enumerate(mapping):
+                if i != target_idx:
+                    # Replace word if found in text
+                    translated = translated.replace(word, mapping[target_idx])
+                    
+        return translated
